@@ -1,0 +1,69 @@
+# Companies whose job boards are collected each day.
+# Every source below is an official, public job-board API that the ATS vendor
+# documents for exactly this use (rendering a company's open roles elsewhere).
+# No login, no HTML scraping, no rate-limit evasion. Slugs that 404 are skipped.
+greenhouse:
+  - airbnb
+  - stripe
+  - figma
+  - dropbox
+  - pinterest
+  - reddit
+  - discord
+  - robinhood
+  - coinbase
+  - instacart
+  - gitlab
+  - cloudflare
+  - datadog
+  - lyft
+  - asana
+  - brex
+  - gusto
+  - duolingo
+  - airtable
+  - twilio
+  - okta
+  - mongodb
+  - elastic
+  - samsara
+  - affirm
+  - chime
+  - squarespace
+  - databricks
+  - anthropic
+  - vercel
+  - hubspotjobs
+  - toast
+  - flexport
+  - nuro
+  - calendly
+  - zscaler
+  - roku
+  - scaleai
+  - block
+  - sofi
+  - point72
+  - twitch
+  - mercury
+  - checkr
+  - carvana
+lever:
+  - palantir
+  - zoox
+  - outreach
+  - ro
+  - matchgroup
+  - veeva
+ashby:
+  - ramp
+  - notion
+  - linear
+  - openai
+  - posthog
+  - replit
+  - supabase
+  - snowflake
+  - harvey
+  - elevenlabs
+  - perplexity
