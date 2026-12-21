@@ -1,160 +1,162 @@
 {
-  "n_postings": 14555,
-  "n_labelled": 11508,
-  "positive_rate": 0.422,
+  "n_postings": 14606,
+  "n_labelled": 4947,
+  "positive_rate": 0.993,
   "cv": "GroupKFold by company, k=5",
   "lightgbm": {
-    "roc_auc": 0.614,
-    "pr_auc": 0.523,
-    "brier": 0.244
+    "roc_auc": 0.682,
+    "pr_auc": 0.997,
+    "brier": 0.007
   },
   "logistic_baseline": {
-    "roc_auc": 0.534,
-    "pr_auc": 0.429,
-    "brier": 0.298
+    "roc_auc": 0.705,
+    "pr_auc": 0.996,
+    "brier": 0.007
   },
   "text_only": {
-    "roc_auc": 0.631,
-    "pr_auc": 0.556,
-    "brier": 0.231
+    "roc_auc": 0.554,
+    "pr_auc": 0.994,
+    "brier": 0.007
   },
-  "prior_only_pr_auc": 0.422,
-  "as_of": "2026-12-19",
-  "snapshots": 1,
+  "prior_only_pr_auc": 0.993,
+  "as_of": "2026-12-21",
+  "snapshots": 2,
   "companies": 62,
-  "open_postings": 14555,
+  "open_postings": 14513,
   "label_reasons": {
-    "closed fast / fresh": 6655,
-    "open 90+ days": 4821,
-    "unlabelled": 3047,
-    "evergreen wording": 32
+    "unlabelled": 9659,
+    "open 90+ days": 4876,
+    "closed fast / fresh": 34,
+    "evergreen wording": 33,
+    "relisted": 4
   },
   "daily_open_postings": {
-    "2026-12-19": 14555
+    "2026-12-19": 14555,
+    "2026-12-21": 14513
   },
   "top_terms": {
     "ghost": [
       [
-        "life",
-        2.295
-      ],
-      [
-        "exercise",
-        2.169
-      ],
-      [
-        "life sciences",
-        2.033
-      ],
-      [
-        "sciences",
-        1.957
+        "engineer",
+        0.409
       ],
       [
         "software engineer",
-        1.956
+        0.343
       ],
       [
         "infrastructure",
-        1.838
+        0.283
       ],
       [
-        "important",
-        1.795
+        "staff",
+        0.248
       ],
       [
-        "benefits",
-        1.778
-      ],
-      [
-        "future",
-        1.778
-      ],
-      [
-        "interviewing",
-        1.778
-      ],
-      [
-        "software",
-        1.777
-      ],
-      [
-        "world",
-        1.72
+        "models",
+        0.225
       ],
       [
         "compensation",
-        1.616
+        0.198
       ],
       [
-        "total compensation",
-        1.597
+        "benefits",
+        0.196
       ],
       [
-        "just",
-        1.585
+        "production",
+        0.196
+      ],
+      [
+        "application",
+        0.194
+      ],
+      [
+        "reliability",
+        0.192
+      ],
+      [
+        "code",
+        0.189
+      ],
+      [
+        "scale",
+        0.185
+      ],
+      [
+        "stack",
+        0.185
+      ],
+      [
+        "user",
+        0.182
+      ],
+      [
+        "life",
+        0.174
       ]
     ],
     "real": [
       [
-        "repair",
-        -2.41
+        "account",
+        -0.456
       ],
       [
-        "automotive",
-        -2.114
+        "sales",
+        -0.448
       ],
       [
-        "legal",
-        -2.078
+        "account executive",
+        -0.379
       ],
       [
-        "clear",
-        -2.064
+        "uk",
+        -0.37
+      ],
+      [
+        "deals",
+        -0.366
+      ],
+      [
+        "market",
+        -0.361
+      ],
+      [
+        "operations",
+        -0.359
+      ],
+      [
+        "playbook",
+        -0.353
+      ],
+      [
+        "accounts",
+        -0.352
+      ],
+      [
+        "email",
+        -0.35
+      ],
+      [
+        "campaigns",
+        -0.348
+      ],
+      [
+        "executive",
+        -0.331
+      ],
+      [
+        "repeatable",
+        -0.316
       ],
       [
         "partners",
-        -2.061
+        -0.297
       ],
       [
-        "hands",
-        -2.024
-      ],
-      [
-        "set",
-        -1.986
-      ],
-      [
-        "run",
-        -1.945
-      ],
-      [
-        "priorities",
-        -1.899
-      ],
-      [
-        "technician",
-        -1.833
-      ],
-      [
-        "reporting",
-        -1.775
-      ],
-      [
-        "tools",
-        -1.763
-      ],
-      [
-        "join",
-        -1.76
-      ],
-      [
-        "decide",
-        -1.687
-      ],
-      [
-        "expansion",
-        -1.649
+        "prospecting",
+        -0.29
       ]
     ]
   }
