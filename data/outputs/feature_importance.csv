@@ -1,26 +1,26 @@
 ,mean_abs_shap,label
-salary_mid_k,0.4408266271301118,pay level
-years_required,0.3059882543283327,years of experience asked
-concrete_skills,0.2809278181164662,named tools and skills
-boilerplate_share,0.25017069501766537,share of text that is company boilerplate
-company_salary_rate,0.24706154407209774,company posts pay ranges
-text_score,0.24157472869327695,wording resembles stale postings
-family,0.23901273541948867,job family
-company_dup_rate,0.22668651982509677,company's duplicate-posting rate
-salary_spread,0.21995673624041442,width of pay range
-title_words,0.21563826814007797,title length
-company_open_roles,0.19165461691184252,company's total open roles
-company_dept_share,0.17623516339550208,share of company roles in this department
-title_count,0.14472453964094426,copies of this title open at the company
-remote_flag,0.14218887861954768,remote role
-n_locations_for_title,0.1375955698039021,locations the same title is posted in
-desc_words,0.13318797025456783,description length
-buzz_per_1k,0.10873507417927941,buzzword density
-mentions_team,0.1077805573568405,names the team or manager
-posts_per_req,0.08353619142641998,posts sharing one requisition
-mentions_outcomes,0.06190906348172563,describes concrete first-90-day work
-has_salary,0.0027494714498738906,pay range posted
-cluster_size,0.0015968824264881594,near-identical postings
-evergreen_hits,0.0006671704874990017,'talent pool' / evergreen wording
+title_count,0.6188558662803594,copies of this title open at the company
+salary_spread,0.3785602528018964,width of pay range
+company_dup_rate,0.35141689953067945,company's duplicate-posting rate
+n_locations_for_title,0.30274156399143887,locations the same title is posted in
+company_dept_share,0.2807851394351028,share of company roles in this department
+boilerplate_share,0.27173445026989196,share of text that is company boilerplate
+family,0.25436806675037504,job family
+company_open_roles,0.23327102256231744,company's total open roles
+text_score,0.227622123089902,wording resembles stale postings
+posts_per_req,0.18064063653077328,posts sharing one requisition
+desc_words,0.16319135172029345,description length
+title_words,0.15529079138070404,title length
+company_salary_rate,0.13599013789057682,company posts pay ranges
+buzz_per_1k,0.13410365483004516,buzzword density
+concrete_skills,0.13020949583326627,named tools and skills
+mentions_team,0.10829503856729655,names the team or manager
+salary_mid_k,0.10806520944403661,pay level
+mentions_outcomes,0.10401750601309509,describes concrete first-90-day work
+years_required,0.10019043122417462,years of experience asked
+remote_flag,0.07048040820236864,remote role
+cluster_size,0.038688793721250885,near-identical postings
+seniority,0.03488436049794781,seniority
+has_salary,0.0021861232138051414,pay range posted
+evergreen_hits,0.0,'talent pool' / evergreen wording
 posted_date_known,0.0,publish date exposed
-seniority,0.0,seniority
