@@ -1,163 +1,164 @@
 {
-  "n_postings": 14963,
-  "n_labelled": 5234,
-  "positive_rate": 0.968,
+  "n_postings": 15192,
+  "n_labelled": 5482,
+  "positive_rate": 0.945,
   "cv": "GroupKFold by company, k=5",
   "lightgbm": {
-    "roc_auc": 0.657,
-    "pr_auc": 0.983,
-    "brier": 0.032
+    "roc_auc": 0.628,
+    "pr_auc": 0.959,
+    "brier": 0.05
   },
   "logistic_baseline": {
-    "roc_auc": 0.616,
-    "pr_auc": 0.977,
-    "brier": 0.034
+    "roc_auc": 0.542,
+    "pr_auc": 0.946,
+    "brier": 0.061
   },
   "text_only": {
-    "roc_auc": 0.539,
-    "pr_auc": 0.974,
-    "brier": 0.031
+    "roc_auc": 0.51,
+    "pr_auc": 0.951,
+    "brier": 0.052
   },
-  "prior_only_pr_auc": 0.968,
-  "as_of": "2026-12-22",
-  "snapshots": 3,
+  "prior_only_pr_auc": 0.945,
+  "as_of": "2026-12-23",
+  "snapshots": 4,
   "companies": 62,
-  "open_postings": 14536,
+  "open_postings": 14455,
   "label_reasons": {
-    "unlabelled": 9729,
-    "open 90+ days": 4970,
-    "closed fast / fresh": 170,
-    "relisted": 61,
+    "unlabelled": 9710,
+    "open 90+ days": 5035,
+    "closed fast / fresh": 302,
+    "relisted": 112,
     "evergreen wording": 33
   },
   "daily_open_postings": {
     "2026-12-19": 14555,
     "2026-12-21": 14513,
-    "2026-12-22": 14536
+    "2026-12-22": 14536,
+    "2026-12-23": 14455
   },
   "top_terms": {
     "ghost": [
       [
         "engineer",
-        1.163
+        1.405
       ],
       [
-        "infrastructure",
-        0.889
+        "software",
+        1.342
       ],
       [
         "software engineer",
-        0.798
+        1.046
       ],
       [
-        "staff",
-        0.733
+        "infrastructure",
+        0.942
       ],
       [
         "life",
-        0.71
+        0.913
+      ],
+      [
+        "staff",
+        0.881
       ],
       [
         "sciences",
-        0.6
+        0.827
       ],
       [
         "scale",
-        0.524
-      ],
-      [
-        "industry",
-        0.509
-      ],
-      [
-        "field",
-        0.503
-      ],
-      [
-        "engineers",
-        0.496
-      ],
-      [
-        "commercial",
-        0.489
-      ],
-      [
-        "distributed",
-        0.485
-      ],
-      [
-        "code",
-        0.479
-      ],
-      [
-        "benefits",
-        0.474
+        0.68
       ],
       [
         "application",
-        0.446
+        0.678
+      ],
+      [
+        "staff software",
+        0.631
+      ],
+      [
+        "benefits",
+        0.616
+      ],
+      [
+        "total compensation",
+        0.616
+      ],
+      [
+        "industry",
+        0.582
+      ],
+      [
+        "compensation",
+        0.571
+      ],
+      [
+        "value",
+        0.57
       ]
     ],
     "real": [
       [
         "automotive",
-        -2.007
-      ],
-      [
-        "entry",
-        -1.638
-      ],
-      [
-        "fastest",
-        -1.474
+        -1.599
       ],
       [
         "inspection",
-        -1.428
+        -1.502
+      ],
+      [
+        "entry",
+        -1.484
       ],
       [
         "vehicles",
-        -1.353
+        -1.254
+      ],
+      [
+        "fastest",
+        -1.146
+      ],
+      [
+        "lot",
+        -0.883
+      ],
+      [
+        "inventory",
+        -0.791
       ],
       [
         "auto",
-        -1.022
-      ],
-      [
-        "mid",
-        -0.952
-      ],
-      [
-        "fastest growing",
-        -0.944
+        -0.757
       ],
       [
         "level",
-        -0.89
+        -0.752
       ],
       [
-        "professional experience",
-        -0.889
-      ],
-      [
-        "mid level",
-        -0.886
-      ],
-      [
-        "started",
-        -0.87
-      ],
-      [
-        "parts",
-        -0.868
+        "hr",
+        -0.75
       ],
       [
         "join",
-        -0.852
+        -0.742
       ],
       [
-        "roles",
-        -0.827
+        "maintenance",
+        -0.731
+      ],
+      [
+        "fastest growing",
+        -0.724
+      ],
+      [
+        "started",
+        -0.719
+      ],
+      [
+        "mid",
+        -0.708
       ]
     ]
   }
