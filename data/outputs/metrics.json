@@ -1,33 +1,33 @@
 {
-  "n_postings": 15385,
-  "n_labelled": 5715,
-  "positive_rate": 0.93,
+  "n_postings": 15446,
+  "n_labelled": 5837,
+  "positive_rate": 0.928,
   "cv": "GroupKFold by company, k=5",
   "lightgbm": {
-    "roc_auc": 0.697,
-    "pr_auc": 0.968,
-    "brier": 0.062
+    "roc_auc": 0.739,
+    "pr_auc": 0.971,
+    "brier": 0.063
   },
   "logistic_baseline": {
-    "roc_auc": 0.579,
-    "pr_auc": 0.942,
-    "brier": 0.071
+    "roc_auc": 0.632,
+    "pr_auc": 0.95,
+    "brier": 0.073
   },
   "text_only": {
-    "roc_auc": 0.563,
-    "pr_auc": 0.949,
-    "brier": 0.065
+    "roc_auc": 0.59,
+    "pr_auc": 0.951,
+    "brier": 0.067
   },
-  "prior_only_pr_auc": 0.93,
-  "as_of": "2026-12-24",
-  "snapshots": 5,
+  "prior_only_pr_auc": 0.928,
+  "as_of": "2026-12-25",
+  "snapshots": 6,
   "companies": 62,
-  "open_postings": 14430,
+  "open_postings": 14419,
   "label_reasons": {
-    "unlabelled": 9670,
-    "open 90+ days": 5134,
-    "closed fast / fresh": 399,
-    "relisted": 144,
+    "unlabelled": 9609,
+    "open 90+ days": 5202,
+    "closed fast / fresh": 422,
+    "relisted": 175,
     "evergreen wording": 38
   },
   "daily_open_postings": {
@@ -35,131 +35,132 @@
     "2026-12-21": 14513,
     "2026-12-22": 14536,
     "2026-12-23": 14455,
-    "2026-12-24": 14430
+    "2026-12-24": 14430,
+    "2026-12-25": 14419
   },
   "top_terms": {
     "ghost": [
       [
         "engineer",
-        1.509
+        1.442
       ],
       [
         "software",
-        1.408
+        1.397
       ],
       [
         "life",
-        1.143
+        1.197
       ],
       [
         "infrastructure",
-        1.057
+        1.079
+      ],
+      [
+        "sciences",
+        1.051
       ],
       [
         "software engineer",
         1.033
       ],
       [
-        "sciences",
-        0.995
-      ],
-      [
         "compensation",
-        0.845
+        0.857
       ],
       [
         "application",
-        0.814
+        0.856
       ],
       [
         "total compensation",
-        0.801
+        0.845
       ],
       [
         "staff software",
-        0.769
+        0.801
       ],
       [
         "staff",
-        0.721
+        0.725
       ],
       [
         "problems",
-        0.689
+        0.7
       ],
       [
-        "research",
-        0.689
+        "value",
+        0.694
       ],
       [
         "scale",
-        0.678
+        0.694
       ],
       [
-        "benefits",
-        0.659
+        "operating",
+        0.687
       ]
     ],
     "real": [
       [
         "entry",
-        -1.657
+        -1.442
       ],
       [
         "automotive",
-        -1.592
+        -1.387
       ],
       [
         "inspection",
-        -1.471
+        -1.381
       ],
       [
         "vehicles",
-        -1.273
+        -1.119
       ],
       [
         "fastest",
-        -1.212
-      ],
-      [
-        "join",
-        -1.045
+        -1.089
       ],
       [
         "priorities",
-        -0.961
-      ],
-      [
-        "check",
-        -0.933
+        -1.083
       ],
       [
         "rewards",
-        -0.89
+        -1.073
+      ],
+      [
+        "join",
+        -0.974
+      ],
+      [
+        "total rewards",
+        -0.954
       ],
       [
         "maintenance",
-        -0.885
+        -0.944
       ],
       [
         "professional experience",
-        -0.832
-      ],
-      [
-        "join team",
-        -0.817
+        -0.943
       ],
       [
         "account manager",
-        -0.808
+        -0.925
       ],
       [
-        "started",
-        -0.806
+        "auto",
+        -0.904
+      ],
+      [
+        "general",
+        -0.887
       ],
       [
         "vehicle",
-        -0.802
+        -0.886
       ]
     ]
   }
