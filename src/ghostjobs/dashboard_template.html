@@ -82,7 +82,7 @@ td a { color: var(--text-primary); }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
 .note { font-size: 12px; color: var(--text-secondary); }
 .model { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.model div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.model > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .model b { font-size: 20px; font-variant-numeric: tabular-nums; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
 .empty { padding: 30px; text-align: center; color: var(--text-secondary); font-size: 13px; }
@@ -121,8 +121,8 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px
       <div id="c-age"></div>
     </div>
     <div class="card">
-      <h2>What the model looks at</h2>
-      <p class="sub">Mean absolute SHAP value: how much each signal moves the ghost score on average.</p>
+      <h2>What a bigger model looks at</h2>
+      <p class="sub">Mean absolute SHAP value in the LightGBM model, which adds pay, duplicates and board size to the wording. In testing it did worse than wording alone on unseen companies, so it doesn't set the score.</p>
       <div class="legend"><span style="--c:var(--up)">higher value raises the score</span><span style="--c:var(--down)">higher value lowers it</span><span style="--c:var(--text-tertiary)">category or mixed</span></div>
       <div id="c-imp"></div>
     </div>
@@ -159,7 +159,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px
       <p class="sub">How the score is built, and how well it holds up on companies it never trained on.</p>
       <div class="model" id="model"></div>
       <details><summary>Method and limits</summary>
-        <p class="note">Labels are weak, observable proxies, because no one publishes which jobs were fake: a posting is labelled "likely ghost" if it has been open <span class="stale"></span>+ days, was taken down and relisted, or its text says there is no specific opening ("talent pool", "future opportunities"). Fresh postings and ones closed quickly are the negative class. The model only sees day-one signals (text, pay range, duplicates, the company's board), never the posting's age, so it has to predict staleness rather than read it. Cross-validation is grouped by company. A high score means "this looks like postings that sat unfilled", not proof of bad faith: some evergreen roles hire continuously.</p>
+        <p class="note">Labels are weak, observable proxies, because no one publishes which jobs were fake: a posting is labelled "likely ghost" if it has been open <span class="stale"></span>+ days, was taken down and relisted, or its text says there is no specific opening ("talent pool", "future opportunities"). Fresh postings and ones closed quickly are the negative class. The score comes from the posting's wording alone, never its age, so it has to predict staleness rather than read it. Cross-validation is grouped by company. A high score means "this looks like postings that sat unfilled", not proof of bad faith: some evergreen roles hire continuously.</p>
       </details>
     </div>
   </div>
@@ -388,11 +388,11 @@ function drawTable(data) {
 }
 
 function drawModel() {
-  const m = DATA.metrics, g = m.lightgbm, b = m.logistic_baseline;
+  const m = DATA.metrics, t = m.text_only, g = m.lightgbm, b = m.logistic_baseline;
   const items = [
-    [fmt(g.roc_auc, 3), "ROC AUC, LightGBM", `logistic baseline ${fmt(b.roc_auc, 3)}`],
-    [fmt(g.pr_auc, 3), "PR AUC, LightGBM", `baseline ${fmt(b.pr_auc, 3)} · chance ${fmt(m.prior_only_pr_auc, 3)}`],
-    [fmt(m.text_only?.roc_auc, 3), "ROC AUC, text model alone", "TF-IDF on title + role text"],
+    [fmt(t.roc_auc, 3), "ROC AUC, text model (sets the score)", "0.5 is a coin flip, 1 is perfect"],
+    [fmt(t.pr_auc, 3), "PR AUC, text model", `chance ${fmt(m.prior_only_pr_auc, 3)}`],
+    [fmt(g.roc_auc, 3), "ROC AUC, LightGBM challenger", `logistic challenger ${fmt(b.roc_auc, 3)}`],
     [fmt(m.n_labelled), "labelled postings", `of ${fmt(m.n_postings)} · ${pct(m.positive_rate)} labelled ghost`],
     [m.cv.split(",")[0], "validation", "every fold holds out whole companies"],
   ];

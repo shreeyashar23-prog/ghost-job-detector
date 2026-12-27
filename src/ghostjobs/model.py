@@ -1,11 +1,16 @@
-"""Train the ghost-likelihood model and explain every score with SHAP.
+"""Train the ghost-likelihood model and explain every score.
 
-* Gradient-boosted trees (LightGBM) on day-one features only.
+* The published score is a TF-IDF + logistic regression on the wording of the
+  posting. It beat the bigger models on companies it had never seen.
 * Grouped cross-validation by company, so the score is tested on companies the
   model has never seen. That is the honest setting: a job seeker meets new
   companies all the time.
-* A logistic-regression baseline, to show the trees earn their keep.
-* SHAP values turn each score into its top reasons in plain English.
+* Two challengers are trained on the same folds and reported next to it:
+  LightGBM on structured day-one features plus the text score, and a logistic
+  regression on the same inputs.
+* The text model is linear, so each score splits exactly into one contribution
+  per word. The biggest ones are the reasons shown for a posting. SHAP values
+  show what the LightGBM challenger leans on.
 """
 from __future__ import annotations
 
@@ -104,6 +109,31 @@ class TextModel:
     def predict_proba(self, text: pd.Series) -> np.ndarray:
         return self.lr.predict_proba(self.vec.transform(text)[:, self.keep])
 
+    def explain(self, text: pd.Series, top: int = 3) -> pd.Series:
+        """The words in each posting that moved its score most (coefficient x TF-IDF, in log-odds)."""
+        X = self.vec.transform(text)[:, self.keep].tocsr()
+        terms = np.asarray(self.vec.get_feature_names_out())[self.keep]
+        coef = self.lr.coef_[0]
+        out = []
+        for r in range(X.shape[0]):
+            row = slice(X.indptr[r], X.indptr[r + 1])
+            cols = X.indices[row]
+            contrib = X.data[row] * coef[cols]
+            picked, used = [], set()
+            for j in np.argsort(-np.abs(contrib)):
+                words = set(terms[cols[j]].split())
+                if words & used:  # "life" adds nothing after "life sciences"
+                    continue
+                used |= words
+                c = float(contrib[j])
+                picked.append({"text": f"says \u201c{terms[cols[j]]}\u201d", "dir": "up" if c > 0 else "down",
+                               "log_odds": round(c, 3)})
+                if len(picked) == top:
+                    break
+            out.append(json.dumps(picked or [{"text": "too little role-specific text to judge", "dir": "down",
+                                              "log_odds": 0.0}]))
+        return pd.Series(out, index=text.index)
+
     def top_terms(self, n: int = 15) -> dict:
         terms = np.asarray(self.vec.get_feature_names_out())[self.keep]
         coef = self.lr.coef_[0]
@@ -125,12 +155,10 @@ def _text_oof(text: pd.Series, y: pd.Series, groups: pd.Series, k: int) -> pd.Se
 class Result:
     metrics: dict
     scores: pd.Series
-    oof: pd.Series
     shap_values: pd.DataFrame
     importance: pd.DataFrame
     reasons: pd.Series
     top_terms: dict
-    text_score: pd.Series
     model: lgb.LGBMClassifier = field(repr=False)
 
 
@@ -164,28 +192,33 @@ def train(df: pd.DataFrame, n_splits: int = 5) -> Result:
     oof_gbm = pd.Series(np.nan, index=y.index)
     oof_lr = pd.Series(np.nan, index=y.index)
     oof_txt = pd.Series(np.nan, index=y.index)
+    reasons = pd.Series(None, index=df.index, dtype=object)
     for tr, te in GroupKFold(n_splits=k).split(y, y, groups):
         itr, ite = y.index[tr], y.index[te]
         Xtr = df.loc[itr].copy()
         Xte = df.loc[ite].copy()
         Xtr["text_score"] = _text_oof(text[itr], y[itr], groups[itr], min(k, groups[itr].nunique()))
-        Xte["text_score"] = TextModel().fit(text[itr], y[itr], groups[itr]).predict_proba(text[ite])[:, 1]
+        fold_model = TextModel().fit(text[itr], y[itr], groups[itr])
+        Xte["text_score"] = fold_model.predict_proba(text[ite])[:, 1]
+        reasons[ite] = fold_model.explain(text[ite])  # explained by the model that scored it
         oof_txt[ite] = Xte["text_score"]
         Xtr, Xte = feature_matrix(Xtr), feature_matrix(Xte)
         oof_gbm[ite] = lgb.LGBMClassifier(**params).fit(Xtr, y[itr]).predict_proba(Xte)[:, 1]
         oof_lr[ite] = _baseline().fit(Xtr, y[itr]).predict_proba(Xte)[:, 1]
 
-    # Final models: text score out-of-fold for labelled rows, full fit for the rest.
-    df.loc[lab, "text_score"] = _text_oof(text[lab], y, groups, k)
+    # Labelled rows keep their out-of-fold score, so nothing is graded on data it
+    # trained on. The rest are scored by a model fit on every labelled posting.
     tm = TextModel().fit(text[lab], y, groups)
+    scores = pd.Series(np.nan, index=df.index)
+    scores[y.index] = oof_txt
     if (~lab).any():
-        df.loc[~lab, "text_score"] = tm.predict_proba(text[~lab])[:, 1]
+        scores[~lab] = tm.predict_proba(text[~lab])[:, 1]
+        reasons[~lab] = tm.explain(text[~lab])
+
+    # LightGBM challenger on all labelled rows, for the SHAP chart.
+    df["text_score"] = scores
     X_all = feature_matrix(df)
-    X = X_all[lab]
-    model = lgb.LGBMClassifier(**params).fit(X, y)
-    scores = pd.Series(model.predict_proba(X_all)[:, 1], index=X_all.index)
-    # Labelled rows get their out-of-fold score, so nothing is graded on data it trained on.
-    scores[oof_gbm.index] = oof_gbm
+    model = lgb.LGBMClassifier(**params).fit(X_all[lab], y)
 
     top_terms = tm.top_terms()
 
@@ -202,39 +235,11 @@ def train(df: pd.DataFrame, n_splits: int = 5) -> Result:
         "n_labelled": int(lab.sum()),
         "positive_rate": round(float(y.mean()), 3),
         "cv": f"GroupKFold by company, k={k}",
+        "score_model": "text_only",
+        "text_only": _metrics(y, oof_txt),
         "lightgbm": _metrics(y, oof_gbm),
         "logistic_baseline": _metrics(y, oof_lr),
-        "text_only": _metrics(y, oof_txt),
         "prior_only_pr_auc": round(float(y.mean()), 3),
     }
-    reasons = explain_rows(X_all, sv)
-    return Result(metrics, scores, oof_gbm, sv, imp, reasons, top_terms, df["text_score"], model)
+    return Result(metrics, scores, sv, imp, reasons, top_terms, model)
 
-
-def _describe(feat: str, val, contrib: float) -> str:
-    name = LABELS.get(feat, feat)
-    up = contrib > 0
-    if feat in CATEGORICAL:
-        return f"{name}: {val}"
-    if pd.isna(val):
-        return f"{name}: not stated"
-    if feat in {"has_salary", "mentions_team", "mentions_outcomes", "remote_flag", "posted_date_known"}:
-        return f"{name}: {'yes' if val else 'no'}"
-    if feat in {"salary_spread", "company_salary_rate", "company_dup_rate", "company_dept_share"}:
-        return f"{name}: {val:.0%}"
-    v = f"{val:,.0f}" if abs(val) >= 10 else f"{val:,.1f}".rstrip("0").rstrip(".")
-    return f"{name}: {v}"
-
-
-def explain_rows(X: pd.DataFrame, sv: pd.DataFrame, top: int = 3) -> pd.Series:
-    vals = sv.to_numpy()
-    order = np.argsort(-np.abs(vals), axis=1)[:, :top]
-    cols = sv.columns.to_numpy()
-    out = []
-    for r, i in enumerate(X.index):
-        out.append(json.dumps([
-            {"text": _describe(f, X.at[i, f], vals[r, j]), "dir": "up" if vals[r, j] > 0 else "down",
-             "shap": round(float(vals[r, j]), 3)}
-            for j, f in zip(order[r], cols[order[r]])
-        ]))
-    return pd.Series(out, index=X.index)

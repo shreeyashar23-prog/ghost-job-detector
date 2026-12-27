@@ -3,6 +3,12 @@
   "n_labelled": 11452,
   "positive_rate": 0.473,
   "cv": "GroupKFold by company, k=5",
+  "score_model": "text_only",
+  "text_only": {
+    "roc_auc": 0.636,
+    "pr_auc": 0.614,
+    "brier": 0.235
+  },
   "lightgbm": {
     "roc_auc": 0.606,
     "pr_auc": 0.573,
@@ -12,11 +18,6 @@
     "roc_auc": 0.559,
     "pr_auc": 0.502,
     "brier": 0.285
-  },
-  "text_only": {
-    "roc_auc": 0.636,
-    "pr_auc": 0.614,
-    "brier": 0.235
   },
   "prior_only_pr_auc": 0.473,
   "as_of": "2026-12-26",

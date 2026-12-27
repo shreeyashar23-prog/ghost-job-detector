@@ -21,7 +21,7 @@ def _payload(res: dict) -> dict:
     imp = res["result"].importance.reset_index(names="feature")
     sv = res["result"].shap_values
     # direction: correlation between feature value and its SHAP value (numeric only)
-    X = df[sv.columns]
+    X = df.assign(text_score=df["ghost_score"])[sv.columns]
     dirs = {}
     for f in sv.columns:
         x = pd.to_numeric(X[f], errors="coerce") if X[f].dtype.name != "category" else None

@@ -42,7 +42,6 @@ def analyze(warehouse_dir: str | Path, out_dir: str | Path, as_of: str | None = 
     df = weak_label(df)
     res = train(df)
     df["ghost_score"] = res.scores.round(4)
-    df["text_score"] = res.text_score.round(4)
     df["reasons"] = res.reasons
 
     out = Path(out_dir)

@@ -116,10 +116,28 @@ def test_full_pipeline_and_dashboard(warehouse, tmp_path):
 
     res = analyze(warehouse.root, tmp_path / "out")
     m = res["metrics"]
-    assert m["lightgbm"]["roc_auc"] > 0.9  # synthetic ghosts are easy
+    assert m["text_only"]["roc_auc"] > 0.9  # synthetic ghosts are easy
     df = res["df"]
     assert df["ghost_score"].between(0, 1).all()
     assert json.loads(df["reasons"].iloc[0])[0]["text"]
     assert "age_days" not in res["result"].shap_values.columns  # no leakage
     html = build(res, tmp_path / "site")
     assert html.exists() and "Ghost Job" in html.read_text()
+
+
+def test_reasons_are_the_words_that_moved_the_score():
+    import numpy as np
+    import pandas as pd
+
+    from ghostjobs.model import TextModel
+
+    text = pd.Series(["future pipeline talent", "ship python services"] * 20)
+    y, company = pd.Series([1, 0] * 20), pd.Series([f"co{i // 4}" for i in range(40)])
+    m = TextModel(min_companies=2).fit(text, y, company)
+    ghost, real, blank = (json.loads(r) for r in m.explain(pd.Series([text[0], text[1], ""])))
+    assert {r["dir"] for r in ghost} == {"up"} and {r["dir"] for r in real} == {"down"}
+    assert blank[0]["log_odds"] == 0
+    # contributions are exact: with every word listed they add up to the model's log-odds
+    X = m.vec.transform(text[:1])[:, m.keep]
+    p = m.predict_proba(text[:1])[0, 1]
+    assert np.isclose((X @ m.lr.coef_[0])[0] + m.lr.intercept_[0], np.log(p / (1 - p)))

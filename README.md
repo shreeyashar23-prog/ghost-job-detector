@@ -26,7 +26,7 @@ It collects every open role from 62 company job boards **once a day**, tracks ea
 ## How it works
 
 ```
-companies.yaml ─► collect ─► warehouse ─► lifecycle + reposts ─► features ─► weak labels ─► model + SHAP ─► dashboard
+companies.yaml ─► collect ─► warehouse ─► lifecycle + reposts ─► features ─► weak labels ─► model + reasons ─► dashboard
  (62 boards)     (daily)    (Parquet)     (open/closed, relists)   (day-one)   (stale/relist)   (grouped CV)    (static HTML)
 ```
 
@@ -38,8 +38,8 @@ companies.yaml ─► collect ─► warehouse ─► lifecycle + reposts ─►
 | **Repost detection** | Groups postings by fingerprint (company + normalized title + location), then clusters them by text similarity (Jaccard on 5-word shingles). If a job closes and a near-identical one reappears under a new ID, that's a **relist**. | `tracking.py` |
 | **Features** | Only signals you could see on day one: text specificity (named tools, team or manager named, concrete first-90-day work), buzzword density, pay range and spread, seniority and job family, duplicate copies, posts per requisition, and the company's board size and habits. | `features.py` |
 | **Labels** | Weak supervision (see below). | `labels.py` |
-| **Model** | A TF-IDF text model stacked into LightGBM, with a logistic-regression baseline. Cross-validation is grouped by company, and SHAP gives the top three reasons for every score. | `model.py` |
-| **Dashboard** | A single self-contained HTML file with no server or CDN. It has filters, a company leaderboard, an age histogram, a SHAP driver chart, a family × level heatmap, the strongest words, and a posting explorer. Dark mode included. | `dashboard.py` |
+| **Model** | A TF-IDF + logistic regression on the posting's wording sets the score. It's linear, so every score splits exactly into words, and the top three are shown as reasons. LightGBM (explained with SHAP) and a logistic regression on all the features run on the same folds as challengers. Cross-validation is grouped by company. | `model.py` |
+| **Dashboard** | A single self-contained HTML file with no server or CDN. It has filters, a company leaderboard, an age histogram, a SHAP chart for the LightGBM challenger, a family × level heatmap, the strongest words, and a posting explorer. Dark mode included. | `dashboard.py` |
 | **Automation** | A GitHub Action runs `ghostjobs all` every day and commits the new snapshot, scores and dashboard. | `.github/workflows/collect.yml` |
 
 ### Labels: being honest about ground truth
@@ -59,13 +59,14 @@ From the 26 Dec 2026 snapshot; the [dashboard](https://shreeyashar23-prog.github
 | Model | ROC AUC | PR AUC | Brier |
 |---|---:|---:|---:|
 | Chance (prior) | 0.500 | 0.473 | |
-| Logistic regression on structured features | 0.559 | 0.502 | 0.285 |
-| TF-IDF text model alone | **0.636** | **0.614** | **0.235** |
+| Logistic regression: structured features + text score | 0.559 | 0.502 | 0.285 |
+| **TF-IDF text model (sets the score)** | **0.636** | **0.614** | **0.235** |
 | LightGBM: structured features + stacked text score | 0.606 | 0.573 | 0.252 |
 
-The model is weak but better than chance, and it's most useful at the extremes. In the riskiest tenth of labelled postings, 67% are labelled ghost, compared with 21% in the safest tenth: a **3.2× spread**. In between, it barely separates them. A few honest takeaways:
+The model is weak but better than chance, and it's most useful at the extremes. In the riskiest tenth of labelled postings, 74% are labelled ghost, compared with 19% in the safest tenth: a **4× spread**. In between, it barely separates them. A few honest takeaways:
 
-- **Most of the signal is in the wording.** On unseen companies, the text model alone slightly beats the full stack. Structured features (pay, duplicates, board size) add explanations more than accuracy. I kept the tree model because its SHAP reasons are what makes a score usable, and I report both numbers rather than hide the comparison.
+- **The simplest model won.** LightGBM with pay, duplicates and board size used to set the score. I re-checked it on three different ways of splitting the companies, and wording alone beat it every time (ROC AUC 0.635 vs 0.610, 0.661 vs 0.654, 0.649 vs 0.626). The extra features mostly teach the trees each company's habits, which don't carry over to a new one. So the text model now sets the score, and the trees stay as a reported challenger.
+- **The reasons are exact but small.** Each word shown is its real share of the score, but a score adds up hundreds of words. Read the reasons as the strongest hints, not the whole story.
 - **Generalising across companies is the hard part.** A random split would let the model memorise each company's habits and inflate the scores. Grouping folds by company rules that out, which is why these numbers are modest.
 - **The labels are noisy by design.** Some evergreen roles hire continuously (Palantir's Forward Deployed Engineer is open all the time and really does hire). A high score means *"looks like postings that sat unfilled"*, not proof of bad faith.
 
@@ -122,7 +123,7 @@ src/ghostjobs/
   tracking.py     lifecycle (open/closed/age) and repost clustering
   features.py     day-one features + boilerplate stripping
   labels.py       weak labels
-  model.py        text model, LightGBM, baseline, grouped CV, SHAP reasons
+  model.py        text model and its reasons, challengers, grouped CV, SHAP
   pipeline.py     end-to-end analysis + company table
   dashboard.py    renders docs/index.html from dashboard_template.html
 data/warehouse/   the time series (committed daily by the Action)
