@@ -1,32 +1,33 @@
 {
   "n_postings": 15447,
-  "n_labelled": 5842,
-  "positive_rate": 0.928,
+  "n_labelled": 11452,
+  "positive_rate": 0.473,
   "cv": "GroupKFold by company, k=5",
   "lightgbm": {
-    "roc_auc": 0.711,
-    "pr_auc": 0.967,
-    "brier": 0.065
+    "roc_auc": 0.606,
+    "pr_auc": 0.573,
+    "brier": 0.252
   },
   "logistic_baseline": {
-    "roc_auc": 0.609,
-    "pr_auc": 0.946,
-    "brier": 0.072
+    "roc_auc": 0.559,
+    "pr_auc": 0.502,
+    "brier": 0.285
   },
   "text_only": {
-    "roc_auc": 0.586,
-    "pr_auc": 0.951,
-    "brier": 0.067
+    "roc_auc": 0.636,
+    "pr_auc": 0.614,
+    "brier": 0.235
   },
-  "prior_only_pr_auc": 0.928,
+  "prior_only_pr_auc": 0.473,
   "as_of": "2026-12-26",
   "snapshots": 7,
   "companies": 62,
   "open_postings": 14417,
   "label_reasons": {
-    "unlabelled": 9605,
+    "fresh stand-in": 5610,
     "open 90+ days": 5206,
-    "closed fast / fresh": 423,
+    "unlabelled": 3995,
+    "closed fast": 423,
     "relisted": 175,
     "evergreen wording": 38
   },
@@ -42,126 +43,126 @@
   "top_terms": {
     "ghost": [
       [
-        "engineer",
-        1.534
-      ],
-      [
-        "software",
-        1.414
-      ],
-      [
         "life",
-        1.182
+        2.361
       ],
       [
-        "infrastructure",
-        1.083
+        "exercise",
+        2.088
       ],
       [
         "sciences",
-        1.053
+        2.029
+      ],
+      [
+        "life sciences",
+        2.009
+      ],
+      [
+        "future",
+        1.906
+      ],
+      [
+        "infrastructure",
+        1.859
       ],
       [
         "software engineer",
-        1.02
+        1.763
+      ],
+      [
+        "world",
+        1.748
+      ],
+      [
+        "just",
+        1.73
+      ],
+      [
+        "interviewing",
+        1.671
+      ],
+      [
+        "important",
+        1.616
+      ],
+      [
+        "software",
+        1.588
+      ],
+      [
+        "engineer",
+        1.54
+      ],
+      [
+        "benefits",
+        1.52
       ],
       [
         "total compensation",
-        0.853
-      ],
-      [
-        "compensation",
-        0.833
-      ],
-      [
-        "application",
-        0.799
-      ],
-      [
-        "staff software",
-        0.799
-      ],
-      [
-        "staff",
-        0.724
-      ],
-      [
-        "value",
-        0.712
-      ],
-      [
-        "scale",
-        0.712
-      ],
-      [
-        "operating",
-        0.697
-      ],
-      [
-        "problems",
-        0.695
+        1.483
       ]
     ],
     "real": [
       [
-        "entry",
-        -1.453
-      ],
-      [
-        "inspection",
-        -1.42
-      ],
-      [
-        "automotive",
-        -1.407
-      ],
-      [
         "priorities",
-        -1.125
+        -2.18
       ],
       [
-        "vehicles",
-        -1.099
+        "partners",
+        -2.164
       ],
       [
-        "fastest",
-        -1.098
+        "clear",
+        -2.049
       ],
       [
-        "rewards",
-        -1.034
+        "repair",
+        -1.988
+      ],
+      [
+        "legal",
+        -1.881
+      ],
+      [
+        "hands",
+        -1.813
+      ],
+      [
+        "decide",
+        -1.782
+      ],
+      [
+        "share",
+        -1.705
+      ],
+      [
+        "run",
+        -1.689
       ],
       [
         "join",
-        -1.006
+        -1.685
       ],
       [
-        "maintenance",
-        -0.961
+        "set",
+        -1.66
       ],
       [
-        "professional experience",
-        -0.96
+        "expansion",
+        -1.644
       ],
       [
-        "specialist",
-        -0.933
+        "results",
+        -1.584
       ],
       [
-        "auto",
-        -0.918
+        "reporting",
+        -1.572
       ],
       [
-        "total rewards",
-        -0.916
-      ],
-      [
-        "account manager",
-        -0.914
-      ],
-      [
-        "vehicle",
-        -0.872
+        "tools",
+        -1.558
       ]
     ]
   }

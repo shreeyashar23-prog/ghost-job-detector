@@ -12,8 +12,11 @@ A posting is labelled ``ghost = 1`` when any of these hold:
 * **evergreen** the text admits there is no specific open role
 
 and ``ghost = 0`` when it closed (was taken down) within ``FILLED_DAYS``.
-Postings that are neither (young and still open) are left unlabelled and only
-get a score, never a label.
+
+Early on there are few real closures, so young postings that are still open
+stand in for the rest of the negative class. Each fast closure replaces one
+stand-in, which keeps the class balance steady while the real examples build
+up. Every other posting is left unlabelled: it gets a score, never a label.
 """
 from __future__ import annotations
 
@@ -37,15 +40,20 @@ def weak_label(df: pd.DataFrame) -> pd.DataFrame:
     df["flag_evergreen"] = evergreen.astype(int)
 
     label = pd.Series(np.nan, index=df.index)
-    # On a single snapshot nothing has closed yet; then "young and open" stands
-    # in for the negative class (see README: Limitations).
-    neg = fast_close if fast_close.any() else young_open
-    label[neg] = 0
+    # Replace stand-ins one for one. Switching to closures alone as soon as the
+    # first one appears would leave almost no negatives, and the model would
+    # then score nearly every posting as a ghost.
+    n_standins = max(int(young_open.sum()) - int(fast_close.sum()), 0)
+    # Order by a hash of the job key, so the same postings stay picked day to day.
+    order = pd.util.hash_pandas_object(df.loc[young_open, "job_key"], index=False)
+    standins = order.sort_values().index[:n_standins]
+    label[fast_close] = 0
+    label[standins] = 0
     label[stale | relisted | evergreen] = 1
     df["ghost_label"] = label
     df["label_reason"] = np.select(
-        [evergreen, relisted, stale, label == 0],
-        ["evergreen wording", "relisted", f"open {STALE_DAYS}+ days", "closed fast / fresh"],
+        [evergreen, relisted, stale, fast_close, label == 0],
+        ["evergreen wording", "relisted", f"open {STALE_DAYS}+ days", "closed fast", "fresh stand-in"],
         default="unlabelled",
     )
     return df

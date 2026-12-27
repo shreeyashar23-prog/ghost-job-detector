@@ -47,23 +47,23 @@ companies.yaml ─► collect ─► warehouse ─► lifecycle + reposts ─►
 Nobody publishes which jobs were fake, so there's no true label. I used **transparent, observable proxies** instead:
 
 - **ghost = 1** if the posting has been open **90+ days**, *or* it was **relisted**, *or* its own text says there's **no specific opening**.
-- **ghost = 0** if it was **taken down within 45 days**. That's what a normally filled role looks like. On the very first snapshot nothing has closed yet, so postings under 45 days old stand in for this class. Each daily snapshot replaces them with real "closed fast" examples.
+- **ghost = 0** if it was **taken down within 45 days**. That's what a normally filled role looks like. Real closures build up slowly, so postings under 45 days old that are still open stand in for the rest of this class. Each posting that closes fast replaces one stand-in (see [The day every job looked like a ghost](#the-day-every-job-looked-like-a-ghost)).
 - Everything else stays **unlabelled**. Those postings get a score but are never graded.
 
 The model **never sees a posting's age**. The label is built from age, so any age-derived feature would leak the answer. That forces the question that matters to a job seeker: *can you tell from the posting itself?*
 
 ### Results
 
-Cross-validation is grouped by company: every fold is scored on **companies the model never trained on**.
+From the 26 Dec 2026 snapshot; the [dashboard](https://shreeyashar23-prog.github.io/ghost-job-detector/) shows today's numbers. Cross-validation is grouped by company: every fold is scored on **companies the model never trained on**.
 
 | Model | ROC AUC | PR AUC | Brier |
 |---|---:|---:|---:|
-| Chance (prior) | 0.500 | 0.422 | |
-| Logistic regression on structured features | 0.534 | 0.429 | 0.298 |
-| TF-IDF text model alone | **0.631** | **0.556** | **0.231** |
-| LightGBM: structured features + stacked text score | 0.614 | 0.523 | 0.244 |
+| Chance (prior) | 0.500 | 0.473 | |
+| Logistic regression on structured features | 0.559 | 0.502 | 0.285 |
+| TF-IDF text model alone | **0.636** | **0.614** | **0.235** |
+| LightGBM: structured features + stacked text score | 0.606 | 0.573 | 0.252 |
 
-The ranking is useful but far from perfect. In the riskiest tenth of postings, 58% are labelled ghost, compared with 16% in the safest tenth: a **3.6× spread**. A few honest takeaways:
+The model is weak but better than chance, and it's most useful at the extremes. In the riskiest tenth of labelled postings, 67% are labelled ghost, compared with 21% in the safest tenth: a **3.2× spread**. In between, it barely separates them. A few honest takeaways:
 
 - **Most of the signal is in the wording.** On unseen companies, the text model alone slightly beats the full stack. Structured features (pay, duplicates, board size) add explanations more than accuracy. I kept the tree model because its SHAP reasons are what makes a score usable, and I report both numbers rather than hide the comparison.
 - **Generalising across companies is the hard part.** A random split would let the model memorise each company's habits and inflate the scores. Grouping folds by company rules that out, which is why these numbers are modest.
@@ -80,6 +80,12 @@ Three fixes, all now part of the pipeline:
 3. **Tight phrase patterns.** For example "join our talent community" and "consider you for future opportunities", instead of bare "talent pool".
 
 The AUC dropped a little after these fixes. The model got more honest.
+
+### The day every job looked like a ghost
+
+The pipeline used to drop all the stand-ins as soon as the first real closure appeared. On 21 December the negative class collapsed from 6,655 postings to 34. By the 26th, 93% of the training labels were still "ghost" and the dashboard scored 93% of open jobs as high risk. Dropbox ranked as the worst company, even though only 1% of its postings were stale.
+
+PR AUC looked great at 0.967, but chance was 0.928. That's why the chance row is in the table above. Closures now replace stand-ins one for one, and a test checks that a single closure can't tip the balance.
 
 ## Run it yourself
 

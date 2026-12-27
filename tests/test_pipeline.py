@@ -89,6 +89,27 @@ def test_reposts_cluster_near_duplicates():
     assert bool(out.loc["2", "is_relist"]) and out.loc["1", "n_relists"] == 1
 
 
+def _labelled(n_old, n_young, n_closed):
+    from ghostjobs.labels import weak_label
+
+    n = n_old + n_young + n_closed
+    return weak_label(pd.DataFrame({
+        "job_key": [f"job{i}" for i in range(n)],
+        "age_days": [200] * n_old + [10] * (n_young + n_closed),
+        "is_open": [True] * (n_old + n_young) + [False] * n_closed,
+        "n_relists": 0, "evergreen_hits": 0,
+    }))
+
+
+@pytest.mark.parametrize("n_closed", [0, 1, 40, 100])
+def test_closures_replace_standins_one_for_one(n_closed):
+    df = _labelled(n_old=80, n_young=100, n_closed=n_closed)
+    assert (df["ghost_label"] == 1).sum() == 80
+    assert (df["ghost_label"] == 0).sum() == 100
+    assert (df.loc[~df["is_open"], "ghost_label"] == 0).all()
+    assert (df["label_reason"] == "closed fast").sum() == n_closed
+
+
 def test_full_pipeline_and_dashboard(warehouse, tmp_path):
     from ghostjobs.dashboard import build
     from ghostjobs.pipeline import analyze
