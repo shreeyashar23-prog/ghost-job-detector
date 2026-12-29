@@ -1,35 +1,35 @@
 {
-  "n_postings": 15482,
-  "n_labelled": 11236,
-  "positive_rate": 0.49,
+  "n_postings": 15574,
+  "n_labelled": 11165,
+  "positive_rate": 0.502,
   "cv": "GroupKFold by company, k=5",
   "score_model": "text_only",
   "text_only": {
-    "roc_auc": 0.648,
-    "pr_auc": 0.639,
-    "brier": 0.232
+    "roc_auc": 0.661,
+    "pr_auc": 0.658,
+    "brier": 0.229
   },
   "lightgbm": {
-    "roc_auc": 0.558,
-    "pr_auc": 0.569,
-    "brier": 0.276
+    "roc_auc": 0.6,
+    "pr_auc": 0.609,
+    "brier": 0.254
   },
   "logistic_baseline": {
-    "roc_auc": 0.538,
-    "pr_auc": 0.506,
-    "brier": 0.296
+    "roc_auc": 0.537,
+    "pr_auc": 0.509,
+    "brier": 0.297
   },
-  "prior_only_pr_auc": 0.49,
-  "as_of": "2026-12-28",
-  "snapshots": 9,
+  "prior_only_pr_auc": 0.502,
+  "as_of": "2026-12-29",
+  "snapshots": 10,
   "companies": 62,
-  "open_postings": 14405,
+  "open_postings": 14307,
   "label_reasons": {
-    "open 90+ days": 5291,
-    "fresh stand-in": 5280,
-    "unlabelled": 4246,
-    "closed fast": 446,
-    "relisted": 181,
+    "open 90+ days": 5364,
+    "fresh stand-in": 5038,
+    "unlabelled": 4409,
+    "closed fast": 522,
+    "relisted": 203,
     "evergreen wording": 38
   },
   "daily_open_postings": {
@@ -41,131 +41,132 @@
     "2026-12-25": 14419,
     "2026-12-26": 14417,
     "2026-12-27": 14428,
-    "2026-12-28": 14405
+    "2026-12-28": 14405,
+    "2026-12-29": 14307
   },
   "top_terms": {
     "ghost": [
       [
         "life",
-        2.245
+        2.239
       ],
       [
         "exercise",
-        2.07
+        2.065
       ],
       [
         "future",
-        2.009
+        2.012
       ],
       [
         "sciences",
-        1.905
+        2.005
       ],
       [
         "life sciences",
-        1.893
-      ],
-      [
-        "infrastructure",
-        1.818
+        1.981
       ],
       [
         "world",
-        1.79
+        1.81
       ],
       [
         "software engineer",
-        1.7
+        1.716
       ],
       [
-        "important",
-        1.668
-      ],
-      [
-        "just",
-        1.661
+        "infrastructure",
+        1.665
       ],
       [
         "software",
-        1.581
+        1.628
       ],
       [
         "interviewing",
-        1.58
-      ],
-      [
-        "operate",
-        1.562
-      ],
-      [
-        "tooling",
-        1.559
+        1.609
       ],
       [
         "engineer",
-        1.502
+        1.607
+      ],
+      [
+        "just",
+        1.595
+      ],
+      [
+        "important",
+        1.571
+      ],
+      [
+        "operate",
+        1.486
+      ],
+      [
+        "total compensation",
+        1.474
       ]
     ],
     "real": [
       [
-        "partners",
-        -2.177
+        "priorities",
+        -2.126
       ],
       [
-        "priorities",
-        -2.127
+        "partners",
+        -2.064
       ],
       [
         "repair",
-        -2.031
+        -1.981
       ],
       [
         "clear",
-        -1.952
+        -1.937
       ],
       [
         "legal",
-        -1.936
-      ],
-      [
-        "hands",
-        -1.923
+        -1.933
       ],
       [
         "decide",
-        -1.899
+        -1.88
       ],
       [
-        "set",
-        -1.79
-      ],
-      [
-        "tools",
-        -1.697
+        "hands",
+        -1.851
       ],
       [
         "share",
-        -1.693
-      ],
-      [
-        "results",
-        -1.652
-      ],
-      [
-        "run",
-        -1.647
-      ],
-      [
-        "join",
-        -1.589
-      ],
-      [
-        "explain",
-        -1.585
+        -1.778
       ],
       [
         "use",
-        -1.553
+        -1.665
+      ],
+      [
+        "run",
+        -1.642
+      ],
+      [
+        "tools",
+        -1.642
+      ],
+      [
+        "results",
+        -1.592
+      ],
+      [
+        "explain",
+        -1.565
+      ],
+      [
+        "join",
+        -1.561
+      ],
+      [
+        "set",
+        -1.552
       ]
     ]
   }
