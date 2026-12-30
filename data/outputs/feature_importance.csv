@@ -1,26 +1,26 @@
 ,mean_abs_shap,label
-text_score,0.5286511084160229,wording resembles stale postings
-company_dup_rate,0.2510164090585324,company's duplicate-posting rate
-company_open_roles,0.22130193039001436,company's total open roles
-family,0.11392616039612014,job family
-salary_spread,0.1072102478168194,width of pay range
-company_salary_rate,0.09730311078591773,company posts pay ranges
-salary_mid_k,0.09174183769043412,pay level
-boilerplate_share,0.08570183070589298,share of text that is company boilerplate
-company_dept_share,0.07758030750850513,share of company roles in this department
-desc_words,0.07406099774130527,description length
-cluster_size,0.07155091507302856,near-identical postings
-buzz_per_1k,0.06983998407302144,buzzword density
-posts_per_req,0.05622663675528658,posts sharing one requisition
-years_required,0.0553148182998379,years of experience asked
-title_words,0.038824580541646475,title length
-mentions_outcomes,0.031205911554598884,describes concrete first-90-day work
-remote_flag,0.030341478946051596,remote role
-mentions_team,0.02929493206963425,names the team or manager
-title_count,0.019309175549502164,copies of this title open at the company
-n_locations_for_title,0.01700691449408807,locations the same title is posted in
-concrete_skills,0.015246320025132919,named tools and skills
-seniority,0.014805937510948372,seniority
-evergreen_hits,0.009321193017362383,'talent pool' / evergreen wording
-has_salary,0.001635782745382939,pay range posted
+text_score,0.508903684839695,wording resembles stale postings
+company_dup_rate,0.2719340785687947,company's duplicate-posting rate
+company_open_roles,0.2125220624280086,company's total open roles
+family,0.1138590915619945,job family
+salary_spread,0.10810135514357203,width of pay range
+salary_mid_k,0.09835472464972081,pay level
+company_salary_rate,0.09265032708035578,company posts pay ranges
+boilerplate_share,0.0904026759372746,share of text that is company boilerplate
+company_dept_share,0.08352623182551244,share of company roles in this department
+cluster_size,0.07798764369150418,near-identical postings
+desc_words,0.075070411522577,description length
+buzz_per_1k,0.064759692184504,buzzword density
+posts_per_req,0.0644838596327299,posts sharing one requisition
+years_required,0.05210754748842504,years of experience asked
+mentions_outcomes,0.04010126469496156,describes concrete first-90-day work
+title_words,0.03833845177599079,title length
+mentions_team,0.030615592851281494,names the team or manager
+remote_flag,0.027462014277790388,remote role
+n_locations_for_title,0.025977204800303775,locations the same title is posted in
+title_count,0.020343460018297798,copies of this title open at the company
+seniority,0.019626097645714713,seniority
+concrete_skills,0.01695338330314724,named tools and skills
+evergreen_hits,0.008963509415462645,'talent pool' / evergreen wording
+has_salary,0.0,pay range posted
 posted_date_known,0.0,publish date exposed
